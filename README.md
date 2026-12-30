@@ -83,4 +83,17 @@ Learning now: LLM application development, and Finnish.
     <img src="https://raw.githubusercontent.com/sepehrmdn77/sepehrmdn77/output/activity.svg" width="100%" alt="My GitHub contributions by month, public repositories and languages, read from the GitHub API">
   </picture>
 </p>
-<p align="center"><sub>Read from the GitHub API and redrawn every day by <a href="./.github/workflows/profile.yml">a workflow in this repo</a>.</sub></p>
+
+### My year, account by account
+
+<p align="center"><b><a href="https://github.com/sepehrmdn98">sepehrmdn98</a></b> · work account · <a href="https://questlog.cc/year?u=sepehrmdn98">play with sound</a></p>
+<p align="center">
+  <a href="https://questlog.cc/year?u=sepehrmdn98"><img src="https://raw.githubusercontent.com/sepehrmdn77/sepehrmdn77/output/year-sepehrmdn98.webp" width="100%" alt="The last twelve months of sepehrmdn98, my work account, as a pixel art film: every day with a contribution feeds the fire."></a>
+</p>
+
+<p align="center"><b><a href="https://github.com/sepehrmdn77">sepehrmdn77</a></b> · personal account · <a href="https://questlog.cc/year?u=sepehrmdn77">play with sound</a></p>
+<p align="center">
+  <a href="https://questlog.cc/year?u=sepehrmdn77"><img src="https://raw.githubusercontent.com/sepehrmdn77/sepehrmdn77/output/year-sepehrmdn77.webp" width="100%" alt="The last twelve months of sepehrmdn77, my personal account, as a pixel art film: every day with a contribution feeds the fire."></a>
+</p>
+
+<p align="center"><sub>Read from the GitHub API and redrawn every day by <a href="./.github/workflows/profile.yml">a workflow in this repo</a>. Films made with <a href="https://questlog.cc/year">questlog</a> by Cevdet Baran Oral.</sub></p>

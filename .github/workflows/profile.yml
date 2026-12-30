@@ -17,14 +17,40 @@ concurrency:
 jobs:
   draw:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
 
       - name: Draw the activity card
-        run: python3 scripts/render.py activity --user "$GITHUB_REPOSITORY_OWNER" --also sepehrmdn98 --out dist
+        run: python3 scripts/render.py activity --user "$GITHUB_REPOSITORY_OWNER" --also sepehrmdn98 --out dist --years years
         env:
           GITHUB_TOKEN: ${{ github.token }}
+
+      # If a film fails today, yesterday's stays online.
+      - name: Keep the last films
+        run: |
+          for f in year-sepehrmdn77.webp year-sepehrmdn98.webp; do
+            curl -sfL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/output/$f" -o "dist/$f" || rm -f "dist/$f"
+          done
+
+      # The films are questlog's own code and paintings, at a version this repo was tested with.
+      - name: Get questlog
+        uses: actions/checkout@v6
+        continue-on-error: true
+        with:
+          repository: BaranDev/questlog-github-stats
+          ref: f21533ff028b3a7ab2af36377c19df7b69017fcf
+          path: questlog
+          persist-credentials: false
+
+      - name: Make the year films
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg
+          npm ci --prefix scripts/year --no-audit --no-fund
+          for days in years/*.json; do
+            node scripts/year/render.mjs --questlog questlog --data "$days" --out dist || echo "::warning::No new film from $days"
+          done
 
       # The output branch holds a single commit with the generated files, so main stays clean.
       - name: Publish to the output branch

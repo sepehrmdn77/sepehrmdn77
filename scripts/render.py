@@ -462,6 +462,16 @@ def shares(languages, top):
     return rows + ([("Other", rest)] if rest >= .05 else [])
 
 
+def year_json(login, note, d, folder):
+    """One account's days, for its year film (scripts/year/render.mjs)."""
+    if d["total"]:
+        (folder / f"year-{login}.json").write_text(json.dumps({
+            "login": login, "note": note, "total": d["total"],
+            "year": {"name": login, "from": d["days"][0][0], "days": [n for _, n in d["days"]],
+                     "languages": [k for k, _ in d["languages"]]},
+        }), "utf-8")
+
+
 def activity(d, out):
     """Contributions by month as columns of digits: the taller the column, the busier the month."""
     days, total = d["days"], d["total"]
@@ -530,6 +540,7 @@ if __name__ == "__main__":
     ap.add_argument("--photo")
     ap.add_argument("--user")
     ap.add_argument("--also", help="second account whose contributions are added")
+    ap.add_argument("--years", type=Path, help="also write each account's days, for the year films, to this folder")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -543,4 +554,10 @@ if __name__ == "__main__":
         if not a.user:
             ap.error("activity needs --user")
         data = fetch(a.user)
-        activity(add_account(data, fetch(a.also)) if a.also else data, a.out)
+        other = fetch(a.also) if a.also else None
+        activity(add_account(data, other) if other else data, a.out)
+        if a.years:
+            a.years.mkdir(parents=True, exist_ok=True)
+            year_json(a.user, "personal account" if other else "", data, a.years)
+            if other:
+                year_json(a.also, "work account", other, a.years)

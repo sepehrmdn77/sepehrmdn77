@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "dependencies": { "esbuild": "0.25.0", "playwright-core": "1.50.1" } }
