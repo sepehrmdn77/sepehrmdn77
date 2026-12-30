@@ -1,0 +1,4 @@
+# Only needed to redraw the portrait: render.py hero --photo me.png --out assets
+opencv-python-headless==4.10.0.84
+Pillow==11.0.0
+numpy==2.1.3
