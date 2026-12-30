@@ -83,11 +83,4 @@ Learning now: LLM application development, and Finnish.
     <img src="https://raw.githubusercontent.com/sepehrmdn77/sepehrmdn77/output/activity.svg" width="100%" alt="My GitHub contributions by month, public repositories and languages, read from the GitHub API">
   </picture>
 </p>
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sepehrmdn77/sepehrmdn77/output/snake-dark.svg">
-    <img src="https://raw.githubusercontent.com/sepehrmdn77/sepehrmdn77/output/snake.svg" width="100%" alt="A snake eating my GitHub contribution graph">
-  </picture>
-</p>
-
-<p align="center"><sub>Read from the GitHub API and redrawn every day by <a href="./.github/workflows/profile.yml">a workflow in this repo</a>. Snake by <a href="https://github.com/Platane/snk">Platane/snk</a>.</sub></p>
+<p align="center"><sub>Read from the GitHub API and redrawn every day by <a href="./.github/workflows/profile.yml">a workflow in this repo</a>.</sub></p>

@@ -22,17 +22,9 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Draw the activity card
-        run: python3 scripts/render.py activity --user "$GITHUB_REPOSITORY_OWNER" --out dist
+        run: python3 scripts/render.py activity --user "$GITHUB_REPOSITORY_OWNER" --also sepehrmdn98 --out dist
         env:
           GITHUB_TOKEN: ${{ github.token }}
-
-      - name: Draw the snake
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg?color_snake=#0d6e3a&color_dots=#ebedf0,#b7f0cd,#6fdc9b,#2bb868,#0d6e3a
-            dist/snake-dark.svg?color_snake=#effff4&color_dots=#0b2617,#0d5a30,#14803f,#2bd674,#8dffbc
 
       # The output branch holds a single commit with the generated files, so main stays clean.
       - name: Publish to the output branch

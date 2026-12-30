@@ -436,6 +436,22 @@ def fetch(user):
     }
 
 
+def add_account(d, other):
+    """Add the daily counts of a second account of the same person.
+
+    GitHub only returns private work here if that account shares its private contribution
+    counts, and then only as numbers per day: no repository, organisation or code.
+    """
+    if not other["total"]:
+        print("::warning::The second account shows no contributions, so only the main account is counted. "
+              "Turn on 'Private contributions' in its profile.")
+        return d
+    per_day = dict(d["days"])
+    for day, n in other["days"]:
+        per_day[day] = per_day.get(day, 0) + n
+    return {**d, "total": d["total"] + other["total"], "days": sorted(per_day.items()), "combined": True}
+
+
 def shares(languages, top):
     """Largest languages as percentages; the rest is grouped as Other."""
     whole = sum(n for _, n in languages)
@@ -456,13 +472,14 @@ def activity(d, out):
     active = sum(n > 0 for _, n in days)
     best_day, best = max(days, key=lambda x: x[1])
     nice = date.fromisoformat(best_day).strftime("%-d %b %Y")
-    stats = [(f"{total:,}", "contributions in the last year"), (str(active), "active days")]
+    both = d.get("combined")
+    stats = [(f"{total:,}", "contributions, work + personal" if both else "contributions in the last year"), (str(active), "active days")]
     if best:
         stats.append((str(best), f"on the busiest day, {nice}"))
     stats.append((str(d["repos"]), "public repositories"))
     peak = max(max(n for _, n in months), 1)
     langs = shares(d["languages"], 4)
-    label = (f"{total} contributions in the last year on {active} active days. {d['repos']} public repositories. "
+    label = (f"{total} contributions in the last year{' across work and personal accounts' if both else ''} on {active} active days. {d['repos']} public repositories. "
              + "Languages: " + ", ".join(f"{k} {p:.1f}%" for k, p in langs) + ".")
     css = "@keyframes tw{0%,to{opacity:1}50%{opacity:.45}}.t{animation:tw 3s steps(4) infinite}"
     for name in ("activity", "activity-mobile"):
@@ -476,6 +493,7 @@ def activity(d, out):
             w, h, bx, by, pitch, lx, ly, lw = 600, 660, 36, 416, 45, 36, 512, 528
             spots = [(36, 70), (36, 142), (330, 70), (330, 142)]
             stats = [(b, c.replace("contributions in the last year", "contributions, 1 year")
+                      .replace("contributions, work + personal", "work + personal, 1 year")
                       .replace("on the busiest day", "best day")) for b, c in stats]
         for (big, small), (x, y) in zip(stats, spots):
             body.append(f'<text class="m b" x="{x}" y="{y}" font-size="30" fill="{HEAD}">{big}</text>'
@@ -511,6 +529,7 @@ if __name__ == "__main__":
     ap.add_argument("what", choices=["hero", "pipeline", "activity"])
     ap.add_argument("--photo")
     ap.add_argument("--user")
+    ap.add_argument("--also", help="second account whose contributions are added")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
@@ -523,4 +542,5 @@ if __name__ == "__main__":
     else:
         if not a.user:
             ap.error("activity needs --user")
-        activity(fetch(a.user), a.out)
+        data = fetch(a.user)
+        activity(add_account(data, fetch(a.also)) if a.also else data, a.out)
